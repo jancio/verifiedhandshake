@@ -1,0 +1,8 @@
+# Lean build artifacts
+/.lake
+/build
+
+# Editor / OS
+.DS_Store
+*.swp
+*~
