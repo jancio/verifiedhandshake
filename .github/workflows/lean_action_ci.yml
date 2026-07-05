@@ -1,0 +1,21 @@
+name: Lean Action CI
+
+# Builds the development with `lake build`, which elaborates Audit.lean and
+# therefore re-checks all 56 `#guard_msgs in #print axioms` assertions: the
+# CI gate on the trust base described in the accompanying papers (Sec. 4.1).
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+      - uses: leanprover/lean-action@v1

@@ -1,9 +1,13 @@
 # Verified Handshake — Lean 4 Artifact
 
-This repository contains the Lean 4 mechanization accompanying the paper
-**"Axiom-Audited Trustworthy Formalization of Game-Theoretic Commitment in Lean"**
-(Jan Ondras), presented at the *3rd AI for Math Workshop: Toward Self-Evolving Scientific Agents*
-@ ICML 2026 (non-archival). Paper: <https://openreview.net/forum?id=adCv2IV5V3>.
+This repository contains the Lean 4 mechanization accompanying two ICML 2026 workshop papers (both non-archival):
+
+- **"Lean-Verified Handshake: A Mechanized Commitment Kernel Against Coordination Failure Among Opaque AI Agents"**
+  (Jan Ondras), *Workshop on Failure Modes of Agentic AI (FAGEN)* @ ICML 2026.
+  Paper: <https://openreview.net/forum?id=aBuH5q4WxK>.
+- **"Axiom-Audited Trustworthy Formalization of Game-Theoretic Commitment in Lean"**
+  (Jan Ondras), *3rd AI for Math Workshop (AI4Math): Toward Self-Evolving Scientific Agents* @ ICML 2026.
+  Paper: <https://openreview.net/forum?id=adCv2IV5V3>.
 
 The artifact mechanizes a verifiable-commitment wrapper that, when interposed between opaque AI agents, makes attesting Cooperate weakly dominant and renders mutual cooperation the unique Pareto-undominated Nash equilibrium of the wrapped meta-game, for any 2×2 symmetric game (and its asymmetric extension) satisfying the Stag-Hunt payoff ordering, and for any n-player Stag-Hunt-ordered game with all-cooperator and all-defector endpoints (symmetric and asymmetric).
 
@@ -47,7 +51,7 @@ lakefile.toml          -- Lake config (mathlib v4.29.1)
 lean-toolchain         -- leanprover/lean4:v4.29.1
 ```
 
-Maps to paper sections: `Game.lean`/`Commitment.lean`/`Asymmetric.lean` ↔ §3 (definitions); `Theorem.lean`/`Asymmetric.lean`/`NPlayer.lean`/`NPlayerAsym.lean`/`TrustedOracle.lean` ↔ §4 (mechanized theorems); `Examples.lean` ↔ §3 running example (Table 1); `Deployments.lean` ↔ §4 deployment-side counterexample; `Audit.lean` ↔ §4 axiom-hygiene paragraph and Appendix.
+Maps to paper sections (both papers share this layout): `Game.lean`/`Commitment.lean`/`Asymmetric.lean` ↔ §3 (definitions); `Theorem.lean`/`Asymmetric.lean`/`NPlayer.lean`/`NPlayerAsym.lean`/`TrustedOracle.lean` ↔ §4 (mechanized theorems); `Examples.lean` ↔ §3 running example (Table 1); `Deployments.lean` ↔ §4 deployment-side counterexample; `Audit.lean` ↔ §4.1 axiom-hygiene audit and the per-declaration audit appendix.
 
 ## Build
 
@@ -121,6 +125,20 @@ Let `g : SymGame` carry payoffs `g.cc, g.cd, g.dc, g.dd : ℚ`, ordered by `Stag
 A concrete instance (`exampleGame := { cc := 10, cd := 0, dc := 8, dd := 5 }`) is provided in `Examples.lean`, with sanity checks on the payoff and wrapper definitions plus end-to-end usability examples showing how to apply each theorem.
 
 ## Citation
+
+Failure Modes of Agentic AI workshop version (coordination-failure framing):
+
+```bibtex
+@inproceedings{ondras2026leanverified,
+    title={Lean-Verified Handshake: A Mechanized Commitment Kernel Against Coordination Failure Among Opaque {AI} Agents},
+    author={Jan Ondras},
+    booktitle={Workshop on Failure Modes of Agentic AI at ICML 2026},
+    year={2026},
+    url={https://openreview.net/forum?id=aBuH5q4WxK}
+}
+```
+
+AI for Math workshop version (verification-methodology framing):
 
 ```bibtex
 @inproceedings{ondras2026axiomaudited,
